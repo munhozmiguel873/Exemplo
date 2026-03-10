@@ -42,45 +42,59 @@ console.log(dataEvento.toLocaleDateString('pt-BR'));
 // Formato Completo: sexta-feira, 25 de dezembro de 2024
 console.log(dataEvento.toLocaleDateString('pt-BR', { dateStyle: "full" }));
 
+
+const valorTransaçaoOriginal = "1234,56";
+const nomeClienteOriginal = " Miguel Munhoz ";
+const dataVencimentoOriginal = "2024-01-01"; // Data passada para testar a multa
+
 //Atividade Prática: O Desafio "FinTech Prime"
-//Limpeza: Trate o nome do cliente para que fique apenas o primeiro e o último nome em formato "Título" (Ex: José Silva).
+// 1. Limpeza do Nome (Formato Título)
 const formatarNomeCliente = (nomeSujo) => {
-    const nomeLimpo = nomeSujo.trim().tolowerCase();
-    const partes = nomeLimpo.Split(" ");
-    const primeiroNome = partes[0];
-    const ultimoNome = partes[partes.legth - 1];
-    return `${primeiroNome} ${ultimoNome}`.toUpperCase();
-}
+    const partes = nomeSujo.trim().toLowerCase().split(" ");
+    const primeiro = partes[0].charAt(0).toUpperCase() + partes[0].slice(1);
+    const ultimo = partes[partes.length - 1].charAt(0).toUpperCase() + partes[partes.length - 1].slice(1);
+    return `${primeiro} ${ultimo}`;
+};
 
-//Conversão: Converta a string valorTransacao em um número real (float), trocando a vírgula porponto.
-const formatarvalor = (valorSujo) => {
-    const valorLimpo = valorSujo.replace(",", ".");
-    console.log("Valor Limpo: " + valorLimpo);
-    return parseflaat(valorLimpo);
-}
+// 2. Conversão de Valor
+const formatarValor = (valorSujo) => {
+    // Substitui ponto por nada (milhar) e vírgula por ponto (decimal)
+    const valorLimpo = valorSujo.replace(".", "").replace(",", ".");
+    return parseFloat(valorLimpo);
+};
 
-//Segurança: Crie um "Token de Segurança" que seja: ID- + um número aleatório de 1000 a 9999 + - + os dois últimos dígitos do ano atual.
+// 3. Token de Segurança
 const gerarTokenSeguranca = () => {
-    const anoAtual = new Date ().getfullYear ();
-    const numeroAleatorio = Math.floor(Math.random() * 9000) + 1000; // Gera um número entre 1000 e 9999
-    const token = `ID-${numeroAleatorio}-${anoAtual.toString().slice(-2)}`;
-    return token;
-}
+    const anoAtual = new Date().getFullYear();
+    const numeroAleatorio = Math.floor(Math.random() * 9000) + 1000;
+    return `ID-${numeroAleatorio}-${anoAtual.toString().slice(-2)}`;
+};
 
-//Lógica de Juros: Se a data atual for maior que a dataVencimento , aplique uma multa de 10% (use Math.ceil para arredondar o valor final para o próximo inteiro).
-const calcularvalorFinal = (valor, dataVencimento) => {
+// 4. Lógica de Juros
+const calcularValorFinal = (valor, dataVencimento) => {
     const hoje = new Date();
     const vencimento = new Date(dataVencimento);
+    
     if (hoje > vencimento) {
-        const valorComJuros = Math.ceil(valor) * 1.10; // Aplica 10% de multa e arredonda para cima
-        return valorComJuros;
+        // Aplica 10% e usa Math.ceil para arredondar para o próximo inteiro
+        return Math.ceil(valor * 1.10);
     }
-}
+    return valor;
+};
 
-//Clean Code: Organize tudo em funções pequenas e com nomes claros.
-const processarTransaçao = (nomeCliente , valorTransaçao, dataVencimento) => {
-    const nomeFormatado = formatarNomeCliente(nomeCliente);
-    const valorFormatado = formatarValor(valorTransaçao);
-    const tokenSeguranca = gerarTokenSeguranca();
-    const valorFinal = calcularValorFinal(valorFormatado, dataVencimento);
-}
+// 5. Função Principal (Clean Code)
+const processarTransaçao = (nome, valorStr, vencimentoStr) => {
+    const cliente = formatarNomeCliente(nome);
+    const valorNumerico = formatarValor(valorStr);
+    const token = gerarTokenSeguranca();
+    const valorFinal = calcularValorFinal(valorNumerico, vencimentoStr);
+
+    console.log("--- EXTRATO FINTECH PRIME ---");
+    console.log(`Cliente: ${cliente}`);
+    console.log(`Token: ${token}`);
+    console.log(`Valor Original: R$ ${valorNumerico}`);
+    console.log(`Valor com Multa (se houver): R$ ${valorFinal}`);
+    console.log("------------------------------");
+};
+
+processarTransaçao(nomeClienteOriginal, valorTransaçaoOriginal, dataVencimentoOriginal);
