@@ -1,4 +1,3 @@
-/*
 let nome = " Miguel Munhoz ";
 console.log("Nome Original: " + nome);
 
@@ -42,25 +41,14 @@ const dataEvento = new Date("2024-12-25T10:00:00");
 console.log(dataEvento.toLocaleDateString('pt-BR'));
 // Formato Completo: sexta-feira, 25 de dezembro de 2024
 console.log(dataEvento.toLocaleDateString('pt-BR', { dateStyle: "full" }));
-*/
 
 //Atividade Prática: O Desafio "FinTech Prime"
-const cliente = " josé ramiro da silva " ;
-console.log("cliente Original: " + cliente)
-const valorTransacao = "1550,45" ;
-console.log("Valor Original: " + valorTransaçao);
-const dataVencimento = "2026-05-10" ;
-console.log("Data Original: " + dataVencimento);
-
-const formatarCliente = (clienteSujo) => {
-    const clienteLimpo = clienteSujo.trim().toLowerCase();
-    console.log("Cliente Limpo: " + clienteLimpo);
-    const partes = clienteLimpo.split(" ");
-    console.log("Partes: " + partes);
+//Limpeza: Trate o nome do cliente para que fique apenas o primeiro e o último nome em formato "Título" (Ex: José Silva).
+const formatarNomeCliente = (nomeSujo) => {
+    const nomeLimpo = nomeSujo.trim().tolowerCase();
+    const partes = nomeLimpo.Split(" ");
     const primeiroNome = partes[0];
-    console.log("Primeiro Nome: " + primeiroNome);
-    const ultimoNome = partes[partes.length - 1];
-    console.log("Último Nome: " + ultimoNome);
+    const ultimoNome = partes[partes.legth - 1];
     return `${primeiroNome} ${ultimoNome}`.toUpperCase();
 }
 
@@ -77,4 +65,22 @@ const gerarTokenSeguranca = () => {
     const numeroAleatorio = Math.floor(Math.random() * 9000) + 1000; // Gera um número entre 1000 e 9999
     const token = `ID-${numeroAleatorio}-${anoAtual.toString().slice(-2)}`;
     return token;
+}
+
+//Lógica de Juros: Se a data atual for maior que a dataVencimento , aplique uma multa de 10% (use Math.ceil para arredondar o valor final para o próximo inteiro).
+const calcularvalorFinal = (valor, dataVencimento) => {
+    const hoje = new Date();
+    const vencimento = new Date(dataVencimento);
+    if (hoje > vencimento) {
+        const valorComJuros = Math.ceil(valor) * 1.10; // Aplica 10% de multa e arredonda para cima
+        return valorComJuros;
+    }
+}
+
+//Clean Code: Organize tudo em funções pequenas e com nomes claros.
+const processarTransaçao = (nomeCliente , valorTransaçao, dataVencimento) => {
+    const nomeFormatado = formatarNomeCliente(nomeCliente);
+    const valorFormatado = formatarValor(valorTransaçao);
+    const tokenSeguranca = gerarTokenSeguranca();
+    const valorFinal = calcularValorFinal(valorFormatado, dataVencimento);
 }
